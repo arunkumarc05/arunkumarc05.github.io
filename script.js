@@ -225,29 +225,3 @@ function erase() {
 }
 
 if(textArray.length && typedTextSpan) setTimeout(type, newTextDelay + 250);
-
-// --- Project Card Direct GitHub Repo Redirection ---
-document.querySelectorAll('.project-card[data-repo-url]').forEach(card => {
-    card.addEventListener('click', (e) => {
-        // If clicking specifically on a live demo link (external icon), let that link handle itself
-        if (e.target.closest('a[aria-label*="Live Demo"]')) {
-            return;
-        }
-        e.preventDefault();
-        const url = card.getAttribute('data-repo-url');
-        if (url) {
-            window.open(url, '_blank', 'noopener,noreferrer');
-        }
-    });
-
-    card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            if (e.target.closest('a[aria-label*="Live Demo"]')) return;
-            e.preventDefault();
-            const url = card.getAttribute('data-repo-url');
-            if (url) {
-                window.open(url, '_blank', 'noopener,noreferrer');
-            }
-        }
-    });
-});

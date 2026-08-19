@@ -486,7 +486,7 @@ nav.scrolled {
   animation-duration: 0.8s;
 }
 
-.project-card:focus-visible {
+.project-card:focus-within {
   outline: 2px solid var(--neon-blue);
   outline-offset: 4px;
 }
@@ -498,6 +498,7 @@ nav.scrolled {
   width: 100%; height: 100%;
   background: linear-gradient(135deg, rgba(0, 240, 255, 0.05) 0%, transparent 100%);
   opacity: 0;
+  pointer-events: none;
   transition: var(--transition-smooth);
 }
 
@@ -516,6 +517,10 @@ nav.scrolled {
   margin-bottom: 2rem;
 }
 
+.project-folder {
+  pointer-events: none;
+}
+
 .project-folder i {
   font-size: 2.5rem;
   color: var(--neon-blue);
@@ -525,12 +530,16 @@ nav.scrolled {
   display: flex;
   align-items: center;
   gap: 0.85rem;
+  position: relative;
+  z-index: 10;
 }
 
 .project-links a {
   font-size: 1.35rem;
   color: var(--text-muted);
   transition: var(--transition-smooth);
+  position: relative;
+  z-index: 15;
 }
 
 .project-links a:hover {
@@ -543,7 +552,23 @@ nav.scrolled {
   margin-bottom: 1rem;
 }
 
-.project-card:hover .project-title {
+.project-card-main-link {
+  color: #fff;
+  transition: var(--transition-smooth);
+}
+
+.project-card-main-link::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+.project-card:hover .project-title,
+.project-card:hover .project-card-main-link {
   color: var(--neon-blue);
 }
 
@@ -552,6 +577,7 @@ nav.scrolled {
   flex-grow: 1;
   margin-bottom: 2rem;
   font-size: 0.95rem;
+  pointer-events: none;
 }
 
 .project-tech {
@@ -561,6 +587,7 @@ nav.scrolled {
   font-family: var(--font-primary);
   font-size: 0.85rem;
   color: #a5b4fc;
+  pointer-events: none;
 }
 
 /* --- Journey/Timeline Section --- */
