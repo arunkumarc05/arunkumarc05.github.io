@@ -515,13 +515,21 @@ nav.scrolled {
   color: var(--neon-blue);
 }
 
+.project-links {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
 .project-links a {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   color: var(--text-muted);
+  transition: var(--transition-smooth);
 }
 
 .project-links a:hover {
   color: var(--neon-blue);
+  transform: translateY(-2px);
 }
 
 .project-title {
